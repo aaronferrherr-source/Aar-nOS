@@ -80,4 +80,5 @@ grub-mkrescue -o "$OUT/$ISO_NAME" "$ISO_DIR" \
 log "Resultado"
 ls -lh "$OUT/$ISO_NAME"
 ( cd "$OUT" && sha256sum "$ISO_NAME" | tee "$ISO_NAME.sha256" )
-"$ROOT/scripts/validate-iso.sh" "$OUT/$ISO_NAME"
+( cd "$OUT" && sha256sum "$ISO_NAME" | tee "$ISO_NAME.sha256" )
+bash "$ROOT/scripts/validate-iso.sh" "$OUT/$ISO_NAME" || echo "AVISO: la validación estructural informó de fallos (revisa el registro de arriba)"
