@@ -1,0 +1,55 @@
+name: Construir AarónOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    tags: [ "v*" ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Liberar espacio en el runner
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+                      /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          sudo docker image prune -af || true
+          df -h /
+
+      - name: Construir la ISO
+        run: sudo bash ./build/build.sh
+
+      - name: Preparar archivos para publicar (partir si supera 1,9 GiB)
+        run: |
+          cd out
+          ISO=$(ls AaronOS-*.iso)
+          SIZE=$(stat -c %s "$ISO")
+          mkdir -p ../release
+          cp "$ISO.sha256" ../release/
+          if [ "$SIZE" -gt $((1900*1024*1024)) ]; then
+            split -b 1900M -d "$ISO" "../release/$ISO.part"
+          else
+            cp "$ISO" ../release/
+          fi
+          ls -lh ../release
+
+      - name: Subir ISO como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: AaronOS-ISO
+          path: out/*
+          retention-days: 14
+          compression-level: 0
+
+      - name: Publicar Release (solo con etiqueta v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
