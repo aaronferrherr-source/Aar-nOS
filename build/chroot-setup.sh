@@ -69,7 +69,7 @@ EOF
 
 # Valores por defecto de KDE para todos los usuarios nuevos
 install -d /etc/skel/.config
-cp -a "$SRC/config/skel/." /etc/skel/
+install -d /etc/skel/.config/autostart
 install -m644 "$SRC/config/kde/kdeglobals" /etc/xdg/kdeglobals
 install -m644 "$SRC/config/kde/kwinrc"     /etc/xdg/kwinrc
 
