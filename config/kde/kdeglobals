@@ -1,0 +1,27 @@
+[General]
+ColorScheme=BreezeDark
+Name=Breeze Dark
+widgetStyle=Breeze
+
+[KDE]
+LookAndFeelPackage=org.kde.breezedark.desktop
+SingleClick=false
+
+[Icons]
+Theme=breeze-dark
+
+[Colors:Window]
+BackgroundNormal=14,19,40
+
+[Colors:View]
+BackgroundNormal=10,14,30
+
+[Colors:Selection]
+BackgroundNormal=64,224,160
+ForegroundNormal=8,12,28
+
+[Colors:Button]
+BackgroundNormal=24,32,64
+
+[WM]
+activeBackground=14,19,40

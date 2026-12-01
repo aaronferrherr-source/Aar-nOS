@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar AarónOS
+Name[es]=Instalar AarónOS
+Comment=Instala AarónOS 1.0 Aurora en este equipo
+Exec=pkexec calamares
+Icon=/usr/share/aaronos/logo.png
+Terminal=false
+Categories=System;

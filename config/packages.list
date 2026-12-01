@@ -1,0 +1,57 @@
+# AarónOS 1.0 Aurora - paquetes instalados en la imagen (Ubuntu 24.04 "noble")
+# Una línea por paquete. Las líneas que empiezan por # se ignoran.
+
+# --- Sistema base y arranque en vivo ---
+ubuntu-standard
+casper
+linux-generic
+initramfs-tools
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr
+os-prober
+network-manager
+sudo
+locales
+language-pack-es
+language-pack-kde-es
+wireless-regdb
+firmware-sof-signed
+linux-firmware
+
+# --- KDE Plasma (mínimo, sin recomendados) ---
+kde-plasma-desktop
+sddm
+sddm-theme-breeze
+plasma-nm
+plasma-pa
+plasma-workspace-wayland
+kscreen
+powerdevil
+bluedevil
+breeze-gtk-theme
+kde-config-gtk-style
+xdg-desktop-portal-kde
+pipewire
+pipewire-pulse
+wireplumber
+fonts-noto
+fonts-noto-color-emoji
+
+# --- Aplicaciones ---
+dolphin
+konsole
+kate
+ark
+okular
+gwenview
+kcalc
+spectacle
+falkon
+vlc
+partitionmanager
+
+# --- Instalador ---
+calamares

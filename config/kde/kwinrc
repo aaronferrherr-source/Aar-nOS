@@ -1,0 +1,8 @@
+[Windows]
+FocusPolicy=ClickToFocus
+
+[Compositing]
+Enabled=true
+
+[Plugins]
+blurEnabled=true
