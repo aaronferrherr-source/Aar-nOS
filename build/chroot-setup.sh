@@ -86,4 +86,50 @@ cat > /etc/skel/.config/plasmarc <<'EOF'
 [Theme]
 name=breeze-dark
 EOF
-cat > /etc/skel/.config/autostart/aaronos-wallpaper.desktop
+cat > /etc/skel/.config/autostart/aaronos-wallpaper.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=AarónOS: aplicar fondo Aurora
+Exec=sh -c 'f="$HOME/.config/aaronos-wallpaper-done"; [ -f "$f" ] || { plasma-apply-wallpaperimage /usr/share/aaronos/wallpaper.png && touch "$f"; }'
+OnlyShowIn=KDE;
+EOF
+install -m644 "$SRC/config/kde/kdeglobals" /etc/xdg/kdeglobals
+install -m644 "$SRC/config/kde/kwinrc"     /etc/xdg/kwinrc
+
+install -d /etc/sddm.conf.d
+install -m644 "$SRC/config/sddm/aaronos.conf" /etc/sddm.conf.d/aaronos.conf
+
+# Calamares
+install -d /etc/calamares /etc/calamares/modules /etc/calamares/branding/aurora
+cp -a "$SRC/config/calamares/settings.conf" /etc/calamares/settings.conf
+cp -a "$SRC/config/calamares/modules/." /etc/calamares/modules/
+cp -a "$SRC/config/calamares/branding/aurora/." /etc/calamares/branding/aurora/
+install -m644 "$SRC/branding/logo.png"    /etc/calamares/branding/aurora/logo.png
+install -m644 "$SRC/branding/welcome.png" /etc/calamares/branding/aurora/welcome.png
+install -m644 "$SRC/config/calamares/aaronos-install.desktop" /usr/share/applications/aaronos-install.desktop
+install -d /etc/skel/Desktop
+install -m755 "$SRC/config/calamares/aaronos-install.desktop" /etc/skel/Desktop/Instalar-AaronOS.desktop
+
+echo ">> [chroot] Usuario en vivo (casper)"
+cat > /etc/casper.conf <<'EOF'
+export USERNAME="aaron"
+export USERFULLNAME="Aarón (sesión en vivo)"
+export HOST="aaronos"
+export BUILD_SYSTEM="Ubuntu"
+export FLAVOUR="AaronOS"
+EOF
+
+echo ">> [chroot] Regenerando initramfs"
+apt-get install -y zstd
+mkdir -p /etc/initramfs-tools/conf.d
+echo 'COMPRESS=zstd' > /etc/initramfs-tools/conf.d/aaronos.conf
+update-initramfs -c -k all
+ls -lh /boot/vmlinuz-* /boot/initrd.img-*
+
+echo ">> [chroot] Limpieza"
+apt-get -y autoremove --purge
+apt-get clean
+rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /root/.cache
+rm -f /usr/sbin/policy-rc.d /etc/machine-id /var/lib/dbus/machine-id
+: > /etc/machine-id
+echo ">> [chroot] OK"
